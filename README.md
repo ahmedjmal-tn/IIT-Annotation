@@ -29,6 +29,13 @@ copy .env.example .env
 
 By default `WHISPER_LORA_PATH=best_model` points to `.\best_model` at repo root.
 
+Cloudinary + drafts storage settings in `.env`:
+- `CLOUDINARY_CLOUD_NAME`
+- `CLOUDINARY_API_KEY`
+- `CLOUDINARY_API_SECRET`
+- `CLOUDINARY_DRAFTS_FOLDER=iit_annotation/drafts`
+- `AUDIO_DIR=Audio`
+
 Start the API:
 
 ```powershell
@@ -50,6 +57,19 @@ Open `http://localhost:5173` in your browser.
 - No language selector in UI (backend default language prompt: `arabic`)
 - No N-best hypotheses
 - No camel post-processing
+- `POST /drafts` uploads audio to Cloudinary only (folder `iit_annotation/drafts`) and stores metadata/status in SQLite (`status="draft"`).
+
+## UI features
+- Premium dashboard layout with stepper (`Upload -> Preview -> Correction`)
+- Theme toggle with light/dark mode persistence
+- `Learn More` modal guide with animated dialog
+- Audio player with waveform, seek bar, speed presets, volume, and keyboard play/pause (`Space`)
+- Draft action (`Enregistrer en brouillon`) from preview and correction steps
+- After `Enregistrer en brouillon`, the current audio is cleared and UI returns to upload mode
+- Transcript editor supports Arabic/French typing with:
+  - `dir="auto"` and Arabic-friendly fonts (`Cairo`, `Amiri`)
+  - Built-in Arabic virtual keyboard (`simple-keyboard`)
+  - Keyboard shortcuts: `Ctrl+S` (save draft), `Ctrl+Enter` (open export)
 
 ## Export format
 JSON is exported as:
@@ -67,3 +87,4 @@ The file name matches the uploaded audio file base name.
 
 ## Notes
 - The export filename matches the uploaded audio filename.
+- Local drafts database is created at `Audio/drafts.db`.

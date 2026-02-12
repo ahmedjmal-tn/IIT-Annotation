@@ -2,12 +2,13 @@ import os
 import tempfile
 from pathlib import Path
 
-from fastapi import FastAPI, File, HTTPException, UploadFile
+from fastapi import FastAPI, File, Form, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 
 from .audio import load_audio
 from .asr import get_asr
-from .schemas import TranscribeResponse
+from .drafts import get_draft_service
+from .schemas import DraftResponse, TranscribeResponse
 
 
 app = FastAPI(title="IIT Annotation API")
@@ -57,3 +58,34 @@ async def transcribe(file: UploadFile = File(...)):
         transcript=result.text_final,
         transcript_raw=result.text_raw,
     )
+
+
+@app.post("/drafts", response_model=DraftResponse)
+async def save_draft(
+    file: UploadFile = File(...),
+    transcript: str = Form(""),
+    transcript_raw: str = Form(""),
+):
+    if not file.filename:
+        raise HTTPException(status_code=400, detail="Missing filename")
+
+    try:
+        content = await file.read()
+        if not content:
+            raise HTTPException(status_code=400, detail="Empty file")
+    except HTTPException:
+        raise
+    except Exception as exc:
+        raise HTTPException(status_code=500, detail=f"Failed to read upload: {exc}")
+
+    try:
+        drafts = get_draft_service()
+        result = drafts.save_draft(
+            filename=file.filename,
+            content=content,
+            transcript=transcript,
+            transcript_raw=transcript_raw,
+        )
+        return DraftResponse(**result)
+    except Exception as exc:
+        raise HTTPException(status_code=500, detail=f"Failed to save draft: {exc}")

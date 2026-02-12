@@ -8,3 +8,4 @@ safetensors
 librosa
 soundfile
 numpy
+cloudinary

@@ -2,6 +2,8 @@ import { useCallback } from "react";
 import useEmblaCarousel from "embla-carousel-react";
 import { motion } from "framer-motion";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import { Button } from "./ui/Button";
+import { Panel } from "./ui/Panel";
 
 import type { Hypothesis } from "../lib/api";
 
@@ -18,25 +20,19 @@ export function HypothesesCarousel({ items, selectedIndex, onSelect }: Props) {
   const scrollNext = useCallback(() => emblaApi?.scrollNext(), [emblaApi]);
 
   return (
-    <div className="glass-card rounded-3xl p-6">
+    <Panel tone="glass" className="rounded-3xl p-6">
       <div className="mb-4 flex items-center justify-between">
         <div>
-          <h3 className="font-display text-lg">Top hypotheses</h3>
-          <p className="text-xs text-white/60">Beam search top 3</p>
+          <h3 className="font-display text-lg text-main">Top hypotheses</h3>
+          <p className="text-xs text-subtle">Beam search top 3</p>
         </div>
         <div className="flex gap-2">
-          <button
-            className="btn-neon rounded-full border border-white/10 bg-white/5 p-2 text-white/70 hover:text-white"
-            onClick={scrollPrev}
-          >
+          <Button size="icon" variant="secondary" onClick={scrollPrev} aria-label="Previous hypothesis">
             <ChevronLeft size={16} />
-          </button>
-          <button
-            className="btn-neon rounded-full border border-white/10 bg-white/5 p-2 text-white/70 hover:text-white"
-            onClick={scrollNext}
-          >
+          </Button>
+          <Button size="icon" variant="secondary" onClick={scrollNext} aria-label="Next hypothesis">
             <ChevronRight size={16} />
-          </button>
+          </Button>
         </div>
       </div>
       <div className="overflow-hidden" ref={emblaRef}>
@@ -46,22 +42,22 @@ export function HypothesesCarousel({ items, selectedIndex, onSelect }: Props) {
               key={`${item.text_marked}-${index}`}
               className={`min-w-[260px] rounded-2xl border px-4 py-3 text-left text-sm transition ${
                 index === selectedIndex
-                  ? "border-neon-blue bg-white/10 shadow-glow-sm"
-                  : "border-white/10 bg-white/5 hover:border-white/30"
+                  ? "border-primary/45 bg-primary/10 shadow-soft"
+                  : "border-border-soft/50 bg-surface-soft/60 hover:border-border-soft/80"
               }`}
               onClick={() => onSelect(index)}
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ type: "spring", stiffness: 120, damping: 18 }}
             >
-              <div className="mb-2 text-xs text-white/50">Score {item.final_score.toFixed(3)}</div>
-              <div className="max-h-20 overflow-hidden text-white/80">
+              <div className="mb-2 text-xs text-faint">Score {item.final_score.toFixed(3)}</div>
+              <div className="max-h-20 overflow-hidden text-subtle">
                 {item.text_marked || "No text"}
               </div>
             </motion.button>
           ))}
         </div>
       </div>
-    </div>
+    </Panel>
   );
 }
