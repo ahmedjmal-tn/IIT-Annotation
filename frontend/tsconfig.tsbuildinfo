@@ -1,0 +1,1 @@
+{"root":["./src/app.tsx","./src/main.tsx","./src/vite-env.d.ts","./src/components/dropzonecard.tsx","./src/components/exportdialog.tsx","./src/components/hypothesescarousel.tsx","./src/components/langselect.tsx","./src/components/transcripteditor.tsx","./src/components/waveformplayer.tsx","./src/lib/api.ts","./src/lib/export.ts","./src/lib/utils.ts"],"version":"5.9.3"}

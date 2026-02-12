@@ -1,0 +1,181 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --bg-base: #eef3fb;
+  --bg-grad-a: rgba(37, 99, 235, 0.18);
+  --bg-grad-b: rgba(109, 40, 217, 0.16);
+  --bg-grid: rgba(15, 23, 42, 0.06);
+  --ink-main: #0f172a;
+  --ink-soft: #475569;
+  --ink-faint: #64748b;
+  --surface: rgba(255, 255, 255, 0.72);
+  --surface-strong: rgba(255, 255, 255, 0.9);
+  --surface-soft: rgba(248, 250, 252, 0.86);
+  --border: rgba(15, 23, 42, 0.12);
+  --border-strong: rgba(15, 23, 42, 0.22);
+  --accent: #2563eb;
+  --accent-2: #6d28d9;
+  --accent-ghost: rgba(37, 99, 235, 0.12);
+  --ring: rgba(37, 99, 235, 0.35);
+  --shadow-card: 0 18px 44px rgba(15, 23, 42, 0.12);
+  --shadow-soft: 0 10px 26px rgba(15, 23, 42, 0.1);
+  --overlay: rgba(15, 23, 42, 0.5);
+}
+
+.dark {
+  color-scheme: dark;
+  --bg-base: #060c18;
+  --bg-grad-a: rgba(76, 201, 240, 0.22);
+  --bg-grad-b: rgba(79, 70, 229, 0.24);
+  --bg-grid: rgba(148, 163, 184, 0.08);
+  --ink-main: #e8eefc;
+  --ink-soft: #adbee4;
+  --ink-faint: #8fa3cc;
+  --surface: rgba(15, 23, 42, 0.58);
+  --surface-strong: rgba(15, 23, 42, 0.78);
+  --surface-soft: rgba(15, 23, 42, 0.65);
+  --border: rgba(148, 163, 184, 0.22);
+  --border-strong: rgba(148, 163, 184, 0.35);
+  --accent: #4cc9f0;
+  --accent-2: #7c3aed;
+  --accent-ghost: rgba(76, 201, 240, 0.16);
+  --ring: rgba(76, 201, 240, 0.45);
+  --shadow-card: 0 22px 64px rgba(2, 6, 23, 0.55);
+  --shadow-soft: 0 14px 30px rgba(2, 6, 23, 0.38);
+  --overlay: rgba(2, 6, 23, 0.65);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: "Sora", sans-serif;
+  background-color: var(--bg-base);
+  background-image: radial-gradient(1200px 680px at -5% -20%, var(--bg-grad-a), transparent 60%),
+    radial-gradient(1000px 600px at 105% -10%, var(--bg-grad-b), transparent 62%),
+    linear-gradient(var(--bg-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--bg-grid) 1px, transparent 1px);
+  background-size: auto, auto, 32px 32px, 32px 32px;
+  color: var(--ink-main);
+  transition: background-color 220ms ease, color 220ms ease;
+}
+
+.text-main {
+  color: var(--ink-main);
+}
+
+.text-subtle {
+  color: var(--ink-soft);
+}
+
+.text-faint {
+  color: var(--ink-faint);
+}
+
+.glass-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-card);
+  backdrop-filter: blur(20px);
+}
+
+.panel-hover {
+  transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+}
+
+.panel-hover:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-card), 0 0 0 1px var(--ring);
+  transform: translateY(-2px);
+}
+
+.icon-chip {
+  background: var(--accent-ghost);
+  color: var(--accent);
+  box-shadow: var(--shadow-soft);
+}
+
+.btn-neon {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-neon::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at var(--x, 50%) var(--y, 50%), rgba(255, 255, 255, 0.5), transparent 46%);
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+
+.btn-neon:active::after {
+  opacity: 0.7;
+}
+
+.btn-primary {
+  background: linear-gradient(120deg, var(--accent), var(--accent-2));
+  color: #ffffff;
+  border: 1px solid transparent;
+  box-shadow: 0 8px 24px var(--ring);
+  transition: transform 160ms ease, filter 160ms ease;
+}
+
+.btn-primary:hover {
+  filter: brightness(1.05);
+  transform: translateY(-1px);
+}
+
+.btn-secondary {
+  background: var(--surface-strong);
+  color: var(--ink-main);
+  border: 1px solid var(--border);
+  transition: border-color 160ms ease, background-color 160ms ease;
+}
+
+.btn-secondary:hover {
+  border-color: var(--border-strong);
+}
+
+.btn-icon {
+  background: var(--surface-strong);
+  color: var(--ink-main);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-soft);
+  transition: border-color 160ms ease, transform 160ms ease;
+}
+
+.btn-icon:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-1px);
+}
+
+.panel-soft {
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+}
+
+.input-surface {
+  background: var(--surface-soft);
+  color: var(--ink-main);
+  border: 1px solid var(--border);
+}
+
+.input-surface:focus {
+  border-color: var(--accent);
+}
+
+.modal-overlay {
+  background: var(--overlay);
+}
